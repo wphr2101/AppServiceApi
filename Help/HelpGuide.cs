@@ -37,31 +37,31 @@ public static class HelpGuide
         return "unknown";
     }
 
-    public static HelpAnswer PrivacyAnswer() => new("privacy", "Keep personal details private",
+    public static HelpAnswer PrivacyAnswer() => new("privacy", "Keep Personal Details Private",
         "Please remove passwords, contact details, addresses and access tokens, then ask a general how-to question. This question was not sent to AI.", [], [], "policy");
 
     public static HelpAnswer Answer(string topic, string mode = "guide") => topic switch
     {
-        "admin" => new("admin", "Administrator access", AdminMessage, [], [], "policy"),
-        "register" => new(topic, "Create an account", "Registration creates a customer account, not an administrator account.",
+        "admin" => new("admin", "Administrator Access", AdminMessage, [], [], "policy"),
+        "register" => new(topic, "Create an Account", "Registration creates a customer account, not an administrator account.",
             ["Open Account and choose Register.", "Enter a username (3-100 letters, numbers, dots, underscores or hyphens), a unique password of 15-128 characters, customer name and email. Phone is optional.", "Choose Create account. After registration, use Sign in with your username and password."],
             [new("Open Account", "/account")], mode),
-        "login" => new(topic, "Sign in", "Use your existing customer account. Do not share your password in this assistant.",
+        "login" => new(topic, "Sign In", "Use your existing customer account. Do not share your password in this assistant.",
             ["Open Account and choose Sign in.", "Enter your username and password, then choose Sign in to account.", "If your session has expired, sign in again. There is no password-reset screen in this application; contact the site owner if you cannot recover access."],
             [new("Open Account", "/account")], mode),
-        "cart" => new(topic, "Use the shopping cart", "The cart is a session draft and clears when the page reloads.",
+        "cart" => new(topic, "Use the Shopping Cart", "The cart is a session draft and clears when the page reloads.",
             ["Open Products and choose Add beside a product. Out-of-stock products cannot be added.", "Open Cart to change quantities, remove individual items or clear the cart. Quantities are limited by available stock and the per-item limit of 99.", "Review the item count, weight and subtotal. Taxes and delivery fees are not included."],
             [new("Browse Products", "/products"), new("Open Cart", "/cart")], mode),
-        "customer" => new(topic, "Add customer and delivery details", "These details are a session draft; editing them does not update your registered profile.",
+        "customer" => new(topic, "Add Customer and Delivery Details", "These details are a session draft; editing them does not update your registered profile.",
             ["Open Customer. Enter customer name, email, recipient name and delivery address. Phone is optional.", "Choose Save draft, then return to Cart to review the delivery details.", "The draft clears on reload. It does not create an account or place an order."],
             [new("Open Customer", "/customer"), new("Open Cart", "/cart")], mode),
-        "checkout" => new(topic, "Place an order", "This application creates a Pending order. It does not collect payment or process taxes or delivery fees.",
+        "checkout" => new(topic, "Place an Order", "This application creates a Pending order. It does not collect payment or process taxes or delivery fees.",
             ["Sign in through Account, add products and save a Customer delivery draft.", "Open Cart and review products, quantities, prices and delivery details.", "Choose Place order yourself. If prices changed, review the latest prices and choose Use latest prices before submitting again.", "If the outcome is uncertain, use Retry same submission. Check My orders rather than creating a second order."],
-            [new("Open Account", "/account"), new("Customer details", "/customer"), new("Open Cart", "/cart")], mode),
-        "orders" => new(topic, "Find saved orders", "This assistant cannot read your orders, change an order or provide live delivery tracking.",
+            [new("Open Account", "/account"), new("Customer Details", "/customer"), new("Open Cart", "/cart")], mode),
+        "orders" => new(topic, "Find Saved Orders", "This assistant cannot read your orders, change an order or provide live delivery tracking.",
             ["Sign in through Account.", "Open My orders to see the orders available to your account.", "Select an order to review its saved details and current status in the application."],
-            [new("Open My orders", "/orders")], mode),
-        _ => new("unknown", "Logistics usage guide", "I can explain account registration, sign-in, customer drafts, the shopping cart, placing an order and viewing saved orders. I cannot perform these actions or answer unrelated questions.",
+            [new("Open My Orders", "/orders")], mode),
+        _ => new("unknown", "Logistics Usage Guide", "I can explain account registration, sign-in, customer drafts, the shopping cart, placing an order and viewing saved orders. I cannot perform these actions or answer unrelated questions.",
             ["Try a question such as: How do I create an account?", "Do not include passwords or personal details."],
             [new("Open Account", "/account"), new("Open Cart", "/cart")], "guide"),
     };
