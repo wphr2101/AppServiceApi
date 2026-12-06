@@ -4,6 +4,7 @@ using CustomerOperations.Api.Accounts;
 using CustomerOperations.Api.Orders;
 using CustomerOperations.Api.Admin;
 using CustomerOperations.Api.Help;
+using Election.Api;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +36,7 @@ builder.Services.AddCustomerAccounts(builder.Environment.IsDevelopment());
 builder.Services.AddScoped<IOrderStore, SqlOrderStore>();
 builder.Services.AddScoped<IAdminStore, SqlAdminStore>();
 builder.Services.AddLogisticsHelp(builder.Configuration);
+builder.Services.AddElectionResults();
 
 var app = builder.Build();
  
@@ -57,6 +59,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapElectionResults();
 app.MapFallback("/api/{**path}", () => Results.NotFound()).AllowAnonymous();
 app.MapFallbackToFile("index.html").AllowAnonymous();
 

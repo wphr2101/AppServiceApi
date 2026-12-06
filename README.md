@@ -1,6 +1,6 @@
 # CustomerOperations.Api
 
-ASP.NET Core 8 API for the Customer Operations portfolio and Logistics demo.
+ASP.NET Core 10 API for the Customer Operations portfolio, Logistics demo and read-only election results.
 The Angular source is in https://github.com/wphr2101/myAngular.
 
 ## Features
@@ -17,6 +17,19 @@ must be explicitly promoted in the database to become an Admin. Passwords are
 hashed; API keys are not user authentication.
 
 ## Local configuration
+
+The election feature uses only the separate `ConnectionStrings:ElectionReadOnly`
+setting and the existing `election_app_reader` SQL user. It never falls back to
+`DefaultConnection`, never runs migrations, and has no write endpoints. Public
+GETs under `/api/elections/2026` are explicitly anonymous; the existing account,
+customer/admin authorization and CSRF protections remain in place.
+
+The Azure Pipeline in myAngular uses .NET 10, pins an exact backend commit, and
+deploys the tested combined ZIP using workload identity federation. The deployment
+identity has Website Contributor on the existing App Service only, with no SQL
+role. Server settings stay in Azure. Deployment backs up site files, verifies the
+new release and read-only election APIs, and restores the previous site files if
+verification fails. It never runs database scripts or changes connection settings.
 
 Copy appsettings.example.json to appsettings.json and configure DefaultConnection
 using local settings or .NET user secrets. No shared browser API key is used. Real settings are
